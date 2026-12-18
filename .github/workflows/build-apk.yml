@@ -1,0 +1,180 @@
+name: Build & Publish CoinRing Legends APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: apk-release-and-pages
+  cancel-in-progress: false
+
+jobs:
+  build-apk:
+    name: Build Android APK & Update Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Ensure Android SDK 37 & Build-Tools 37
+        shell: bash
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_SDK_ROOT=${SDK_ROOT}" >> "$GITHUB_ENV"
+          echo "ANDROID_HOME=${SDK_ROOT}" >> "$GITHUB_ENV"
+
+          SDKMANAGER=$(command -v sdkmanager || true)
+          if [ -z "$SDKMANAGER" ] && [ -x "${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" ]; then
+            SDKMANAGER="${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+          fi
+          if [ -z "$SDKMANAGER" ]; then
+            SDKMANAGER=$(find "${SDK_ROOT}/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1 || true)
+          fi
+          if [ -z "$SDKMANAGER" ]; then
+            echo "Installiere Android command-line tools..."
+            mkdir -p "${SDK_ROOT}/cmdline-tools"
+            curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdtools.zip
+            unzip -q /tmp/cmdtools.zip -d /tmp/cmdtools_extract
+            rm -rf "${SDK_ROOT}/cmdline-tools/latest"
+            mv /tmp/cmdtools_extract/cmdline-tools "${SDK_ROOT}/cmdline-tools/latest"
+            rm -rf /tmp/cmdtools.zip /tmp/cmdtools_extract
+            SDKMANAGER="${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+          fi
+
+          echo "Using sdkmanager: ${SDKMANAGER}"
+          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses > /dev/null || true
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" "platform-tools" "platforms;android-37.0" "build-tools;37.0.0" || \
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" "platform-tools" "platforms;android-37" "build-tools;37.0.0"
+
+      - name: Restore debug keystore
+        shell: bash
+        run: |
+          if [ ! -f debug.keystore ]; then
+            if [ -f debug.keystore.base64 ]; then
+              echo "Dekodiere debug.keystore.base64..."
+              tr -d '\r\n' < debug.keystore.base64 | base64 -d > debug.keystore
+            else
+              echo "Erstelle temporären debug.keystore..."
+              keytool -genkeypair -v -keystore debug.keystore \
+                -storepass android -alias androiddebugkey -keypass android \
+                -keyalg RSA -keysize 2048 -validity 10000 \
+                -dname "CN=Android Debug,O=Android,C=US"
+            fi
+          fi
+
+      - name: Prepare Gradle wrapper
+        shell: bash
+        run: |
+          if [ ! -f ./gradlew ]; then
+            echo "FEHLER: gradlew fehlt im Repository!"
+            exit 1
+          fi
+          sed -i 's/\r$//' ./gradlew
+          chmod +x ./gradlew
+
+      - name: Build APK
+        env:
+          GRADLE_USER_HOME: ${{ github.workspace }}/.gradle-home
+        run: |
+          ./gradlew :app:assembleDebug \
+            --no-daemon \
+            --no-configuration-cache \
+            -Dorg.gradle.jvmargs="-Xmx3g -Dfile.encoding=UTF-8" \
+            --stacktrace
+
+      - name: Prepare APK and version metadata
+        id: meta
+        shell: bash
+        run: |
+          mkdir -p dist
+          APK_SRC=$(find app/build/outputs/apk/debug -name "*.apk" | head -n 1)
+          if [ -z "$APK_SRC" ]; then
+            echo "FEHLER: Keine APK unter app/build/outputs/apk/debug gefunden!"
+            exit 1
+          fi
+          cp "$APK_SRC" dist/coinring-legends.apk
+          SHA256=$(sha256sum dist/coinring-legends.apk | awk '{print $1}')
+          SIZE=$(du -h dist/coinring-legends.apk | awk '{print $1}')
+          UPDATED=$(date -u +"%d.%m.%Y %H:%M UTC")
+          VERSION="1.0.${GITHUB_RUN_NUMBER}"
+          APK_URL="https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/coinring-legends.apk"
+
+          VERSION="$VERSION" \
+          RUN_NUM="${GITHUB_RUN_NUMBER}" \
+          UPDATED="$UPDATED" \
+          SIZE="$SIZE" \
+          SHA256="$SHA256" \
+          APK_URL="$APK_URL" \
+          python3 - <<'PY'
+          import json, os
+          data = {
+              "appName": "CoinRing Legends",
+              "version": os.environ["VERSION"],
+              "versionCode": int(os.environ["RUN_NUM"]),
+              "updatedAt": os.environ["UPDATED"],
+              "apkSize": os.environ["SIZE"],
+              "sha256": os.environ["SHA256"],
+              "apkUrl": os.environ["APK_URL"],
+              "websiteUrl": "https://coinring-legends.base44.app",
+          }
+          with open("docs/version.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, indent=2, ensure_ascii=False)
+          PY
+
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "sha256=${SHA256}" >> "$GITHUB_OUTPUT"
+          echo "size=${SIZE}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload APK as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coinring-legends-apk
+          path: dist/coinring-legends.apk
+          if-no-files-found: error
+
+      - name: Publish latest GitHub Release with APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: "CoinRing Legends v${{ steps.meta.outputs.version }}"
+          body: |
+            Automatisch erstelltes APK-Update für **CoinRing Legends**.
+            - Größe: `${{ steps.meta.outputs.size }}`
+            - SHA-256: `${{ steps.meta.outputs.sha256 }}`
+            - Website: https://coinring-legends.base44.app
+          files: dist/coinring-legends.apk
+          make_latest: "true"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy-pages:
+    name: Deploy APK Download Website
+    needs: build-apk
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

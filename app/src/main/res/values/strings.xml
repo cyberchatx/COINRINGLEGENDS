@@ -1,0 +1,95 @@
+<resources>
+    <string name="app_name">CoinRing Legends</string>
+    <string name="app_tagline">Handgefertigte Münzringe</string>
+
+    <!-- Notification Channel -->
+    <string name="notification_channel_id">coinring_legends_updates</string>
+    <string name="notification_channel_name">CoinRing Legends Benachrichtigungen</string>
+    <string name="notification_channel_description">Updates, Bestellstatus und Push-Hinweise von CoinRing Legends.</string>
+    <string name="test_notification_title">CoinRing Legends</string>
+    <string name="test_notification_body">Benachrichtigungen sind aktiv und bereit für Updates.</string>
+
+    <!-- Navigation & Top Bar Content Descriptions -->
+    <string name="cd_back">Zurück</string>
+    <string name="cd_forward">Vorwärts</string>
+    <string name="cd_refresh">Seite neu laden</string>
+    <string name="cd_home">Startseite öffnen</string>
+    <string name="cd_permissions_menu">Berechtigungen und Einstellungen</string>
+    <string name="cd_app_logo">CoinRing Legends Logo</string>
+    <string name="cd_close">Schließen</string>
+    <string name="cd_share">Seite teilen</string>
+    <string name="cd_open_browser">Im Browser öffnen</string>
+
+    <!-- Loading & Offline / Error -->
+    <string name="loading_message">CoinRing Legends wird geladen…</string>
+    <string name="error_offline_title">Keine Verbindung</string>
+    <string name="error_offline_message">Bitte überprüfe deine Internetverbindung und versuche es erneut.</string>
+    <string name="error_page_title">Seite konnte nicht geladen werden</string>
+    <string name="error_page_message">Beim Laden von coinring-legends.base44.app ist ein Fehler aufgetreten.</string>
+    <string name="action_retry">Erneut versuchen</string>
+    <string name="action_network_settings">Netzwerk-Einstellungen</string>
+
+    <!-- File Upload Chooser Sheet -->
+    <string name="upload_sheet_title">Datei hochladen</string>
+    <string name="upload_sheet_subtitle">Wähle eine Quelle für deinen Upload aus</string>
+    <string name="upload_camera_title">Foto aufnehmen</string>
+    <string name="upload_camera_subtitle">Direkt mit der Kamera fotografieren</string>
+    <string name="upload_gallery_title">Foto oder Video wählen</string>
+    <string name="upload_gallery_subtitle">Sichere System-Auswahl ohne Vollzugriff</string>
+    <string name="upload_document_title">Datei oder Dokument wählen</string>
+    <string name="upload_document_subtitle">PDF, Bilder oder andere Dateien vom Gerät</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="msg_camera_unavailable">Auf diesem Gerät ist keine Kamera-App verfügbar.</string>
+    <string name="msg_camera_permission_denied">Kamerazugriff wurde verweigert. Aktiviere ihn in den Einstellungen.</string>
+    <string name="msg_location_permission_denied">Standortzugriff wurde verweigert.</string>
+    <string name="msg_download_started">Download gestartet…</string>
+    <string name="msg_download_failed">Download konnte nicht gestartet werden.</string>
+    <string name="msg_cache_cleared">Cache wurde geleert.</string>
+    <string name="msg_test_notification_sent">Test-Benachrichtigung gesendet.</string>
+    <string name="msg_notification_denied">Bitte erlaube Benachrichtigungen in den App-Einstellungen.</string>
+
+    <!-- Permissions Sheet & Onboarding -->
+    <string name="permissions_onboarding_title">App-Berechtigungen</string>
+    <string name="permissions_onboarding_subtitle">Aktiviere die folgenden Funktionen für das beste Erlebnis in CoinRing Legends.</string>
+    <string name="permissions_sheet_title">Berechtigungen &amp; App</string>
+    <string name="permissions_grant_all">Alle aktivieren</string>
+    <string name="permissions_later">Später</string>
+    <string name="permissions_grant">Aktivieren</string>
+    <string name="permissions_open_settings">Einstellungen</string>
+    <string name="permissions_status_granted">Erteilt</string>
+    <string name="permissions_status_pending">Ausstehend</string>
+    <string name="permissions_status_system_picker">System-Auswahl</string>
+    <string name="permissions_status_not_required">Nicht nötig</string>
+
+    <string name="perm_notifications_title">Benachrichtigungen</string>
+    <string name="perm_notifications_desc">Für wichtige Hinweise, Updates und Push-Benachrichtigungen.</string>
+    <string name="perm_location_title">Standortzugriff</string>
+    <string name="perm_location_desc">Für standortbasierte Funktionen und Versand-Infos direkt in der Website.</string>
+    <string name="perm_camera_title">Kamera</string>
+    <string name="perm_camera_desc">Für direkte Fotoaufnahmen bei Uploads und Kamera-Funktionen.</string>
+    <string name="perm_uploads_title">Datei- &amp; Foto-Uploads</string>
+    <string name="perm_uploads_desc">Nutzt den sicheren Android Foto- und Dateiwähler ohne dauerhaften Speicherzugriff.</string>
+
+    <string name="action_test_notification">Test-Benachrichtigung senden</string>
+    <string name="action_clear_cache">Cache leeren</string>
+    <string name="action_reload_home">Startseite neu laden</string>
+    <string name="share_chooser_title">CoinRing Legends teilen</string>
+    <string name="push_info_note">Push-Hinweis: Automatische Website-Änderungserkennung (alle 15 Min.), lokale Benachrichtigungen und die Web-Notification-Brücke sind aktiv. Für sofortige serverseitige Firebase-Push-Nachrichten (FCM) kann optional eine google-services.json hinterlegt werden.</string>
+
+    <!-- Website-Änderungs-Benachrichtigungen & Saisonales Icon -->
+    <string name="website_updated_notification_title">CoinRing Legends aktualisiert</string>
+    <string name="website_updated_notification_body">Auf der Website gibt es neue Inhalte oder Änderungen. Tippe hier, um sie anzusehen.</string>
+    <string name="perm_website_updates_title">Website-Update-Hinweise</string>
+    <string name="perm_website_updates_desc">Prüft automatisch im Hintergrund auf Änderungen und benachrichtigt dich sofort.</string>
+    <string name="action_check_updates_now">Jetzt auf Änderungen prüfen</string>
+    <string name="update_status_checking">Prüfe Website…</string>
+    <string name="update_status_updated">Neue Änderungen erkannt!</string>
+    <string name="update_status_no_change">Alles aktuell – keine Änderungen.</string>
+    <string name="update_status_baseline">Referenzstand gespeichert. Ab jetzt wird überwacht.</string>
+    <string name="update_status_error">Prüfung fehlgeschlagen (keine Verbindung).</string>
+    <string name="update_last_checked">Zuletzt geprüft: %1$s</string>
+    <string name="seasonal_icon_title">Saisonales App-Icon</string>
+    <string name="seasonal_icon_christmas">Weihnachts-Logo aktiv (1.–25. Dezember)</string>
+    <string name="seasonal_icon_standard">Standard-Logo aktiv (26. Dez.–30. Nov.)</string>
+    <string name="app_version_label">Version %1$s</string>
+</resources>

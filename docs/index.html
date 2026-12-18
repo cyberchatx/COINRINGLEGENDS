@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CoinRing Legends – Android App Download (APK)</title>
+  <meta name="description" content="Lade die aktuelle CoinRing Legends Android-App (APK) herunter – mit automatischen Updates, Benachrichtigungen bei Website-Änderungen, Kamera-Upload und saisonalem Weihnachts-Logo." />
+  <meta name="theme-color" content="#0b0b09" />
+  <link id="site-favicon" rel="icon" type="image/png" href="./assets/favicon.png" />
+  <style>
+    :root {
+      --bg: #0b0b09;
+      --bg-soft: #14130f;
+      --card: #1a1812;
+      --card-border: rgba(212, 168, 67, 0.24);
+      --gold: #d4a843;
+      --gold-bright: #f2cf75;
+      --bronze: #8c6a2e;
+      --text: #f5f0e6;
+      --muted: #b9b09c;
+      --success: #67c587;
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 168, 67, 0.18), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Optional festive snow canvas (only active Dec 1 - Dec 25) */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--card-border);
+    }
+
+    .brand-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 1.1rem;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--gold-bright);
+      border-color: var(--card-border);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 48px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .season-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--gold-bright);
+      background: rgba(212, 168, 67, 0.12);
+      border: 1px solid rgba(212, 168, 67, 0.35);
+      margin-bottom: 24px;
+    }
+
+    .logo-wrap {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      border-radius: 36px;
+      padding: 4px;
+      background: linear-gradient(145deg, var(--gold-bright), var(--bronze), #2b220e);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 60px rgba(212, 168, 67, 0.18);
+      margin-bottom: 26px;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 32px;
+      display: block;
+      background: #060606;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #fff5dc 15%, var(--gold-bright) 55%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      max-width: 600px;
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 30px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      color: #171204;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      box-shadow: 0 12px 30px rgba(212, 168, 67, 0.28);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 14px 36px rgba(212, 168, 67, 0.42);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--card-border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 22px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .meta-item strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Section */
+    section {
+      padding: 36px 0;
+    }
+
+    .section-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.65rem;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .section-lead {
+      text-align: center;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 28px;
+      font-size: 0.96rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(212, 168, 67, 0.14);
+      color: var(--gold-bright);
+      margin-bottom: 14px;
+      font-size: 1.25rem;
+    }
+
+    .card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Seasonal Preview */
+    .season-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .season-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .season-card.active {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 28px rgba(212, 168, 67, 0.18);
+    }
+
+    .season-card img {
+      width: 76px;
+      height: 76px;
+      border-radius: 18px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(103, 197, 135, 0.15);
+      color: var(--success);
+    }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #171204;
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .checksum-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+      word-break: break-all;
+      text-align: center;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 32px;
+      padding: 26px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    footer a {
+      color: var(--gold-bright);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <div class="container">
+    <header>
+      <a class="brand" href="#top">
+        <img id="nav-logo" src="./assets/logo-standard.jpg" alt="CoinRing Legends Logo" />
+        <span class="brand-name">CoinRing Legends</span>
+      </a>
+      <a class="nav-link" href="https://coinring-legends.base44.app" target="_blank" rel="noopener">
+        Zur Website ↗
+      </a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="season-badge" id="season-badge">
+          <span id="season-badge-text">Offizielle Android-App</span>
+        </div>
+
+        <div class="logo-wrap">
+          <img id="hero-logo" src="./assets/logo-standard.jpg" alt="CoinRing Legends App-Icon" />
+        </div>
+
+        <h1>CoinRing Legends für Android</h1>
+        <p class="hero-sub">
+          Greife direkt per App auf handgefertigte Münzringe &amp; Unikate zu – inklusive
+          automatischer Benachrichtigung bei Website-Änderungen, Kamera-Upload,
+          Standortzugriff und saisonalem App-Icon.
+        </p>
+
+        <div class="cta-group">
+          <a id="download-btn" class="btn btn-primary" href="./coinring-legends.apk" download>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/>
+            </svg>
+            APK herunterladen
+          </a>
+          <a id="releases-btn" class="btn btn-secondary" href="https://coinring-legends.base44.app" target="_blank" rel="noopener">
+            Live-Website öffnen
+          </a>
+        </div>
+
+        <div class="meta-strip">
+          <span class="meta-item">Version: <strong id="meta-version">1.0</strong></span>
+          <span class="meta-item">Aktualisiert: <strong id="meta-updated">–</strong></span>
+          <span class="meta-item">Größe: <strong id="meta-size">–</strong></span>
+          <span class="meta-item">System: <strong>Android 7.0+</strong></span>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Funktionen der App</h2>
+        <p class="section-lead">
+          Das APK wird bei jedem Update im GitHub-Repository automatisch neu gebaut und hier bereitgestellt.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <div class="card-icon">🔔</div>
+            <h3>Website-Update-Hinweise</h3>
+            <p>Die App prüft automatisch im Hintergrund auf Änderungen auf coinring-legends.base44.app und benachrichtigt dich sofort.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📸</div>
+            <h3>Kamera &amp; sichere Uploads</h3>
+            <p>Fotos direkt aufnehmen oder Dateien sicher über den Android Foto- &amp; Dokumentwähler hochladen – ohne unnötigen Dauer-Speicherzugriff.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📍</div>
+            <h3>Standortzugriff</h3>
+            <p>Laufzeitberechtigung für standortbasierte Funktionen und Infos direkt innerhalb der integrierten Website.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🎄</div>
+            <h3>Saisonales App-Icon</h3>
+            <p>Vom 1. bis 25. Dezember wechselt das Logo automatisch zur Weihnachts-Edition – danach erscheint wieder das klassische Schwarz-Gold-Emblem.</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Saisonale App-Icons</h2>
+        <p class="section-lead">Automatischer Wechsel direkt auf deinem Android-Startbildschirm.</p>
+        <div class="season-compare">
+          <div class="season-card" id="card-christmas">
+            <img src="./assets/logo-christmas.jpg" alt="CoinRing Legends Weihnachts-Logo" />
+            <div>
+              <h3>Weihnachts-Edition</h3>
+              <p style="color: var(--muted); font-size: 0.88rem;">1. Dezember – 25. Dezember</p>
+              <span class="status-pill" id="pill-christmas" style="display: none;">Aktuell aktiv</span>
+            </div>
+          </div>
+          <div class="season-card" id="card-standard">
+            <img src="./assets/logo-standard.jpg" alt="CoinRing Legends Standard-Logo" />
+            <div>
+              <h3>Standard-Edition</h3>
+              <p style="color: var(--muted); font-size: 0.88rem;">26. Dezember – 30. November</p>
+              <span class="status-pill" id="pill-standard" style="display: none;">Aktuell aktiv</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">So installierst du die APK</h2>
+        <p class="section-lead">In drei kurzen Schritten ist CoinRing Legends auf deinem Android-Smartphone startklar.</p>
+        <div class="steps">
+          <article class="card">
+            <div class="step-num">1</div>
+            <h3>APK herunterladen</h3>
+            <p>Tippe oben auf <strong>„APK herunterladen“</strong>, um die aktuellste Version direkt auf dein Gerät zu laden.</p>
+          </article>
+          <article class="card">
+            <div class="step-num">2</div>
+            <h3>Installation erlauben</h3>
+            <p>Öffne die heruntergeladene Datei und erlaube bei Bedarf deinem Browser die Installation aus dieser Quelle.</p>
+          </article>
+          <article class="card">
+            <div class="step-num">3</div>
+            <h3>Berechtigungen aktivieren</h3>
+            <p>Starte CoinRing Legends und aktiviere Benachrichtigungen, Kamera und Standort für den vollen Funktionsumfang.</p>
+          </article>
+        </div>
+        <div class="checksum-box" id="checksum-box" style="display: none;"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        &copy; <span id="year"></span> CoinRing Legends &bull;
+        <a href="https://coinring-legends.base44.app" target="_blank" rel="noopener">coinring-legends.base44.app</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const now = new Date();
+      document.getElementById("year").textContent = now.getFullYear();
+
+      // Dec 1 through Dec 25 (inclusive): Christmas logo (image 1)
+      const isChristmas = now.getMonth() === 11 && now.getDate() >= 1 && now.getDate() <= 25;
+      const logoSrc = isChristmas ? "./assets/logo-christmas.jpg" : "./assets/logo-standard.jpg";
+      const faviconSrc = isChristmas ? "./assets/favicon-christmas.png" : "./assets/favicon.png";
+
+      document.getElementById("hero-logo").src = logoSrc;
+      document.getElementById("nav-logo").src = logoSrc;
+      document.getElementById("site-favicon").href = faviconSrc;
+
+      if (isChristmas) {
+        document.getElementById("season-badge-text").textContent = "🎄 Weihnachts-Edition aktiv (1.–25. Dez.)";
+        document.getElementById("card-christmas").classList.add("active");
+        document.getElementById("pill-christmas").style.display = "inline-block";
+        startSnowfall();
+      } else {
+        document.getElementById("season-badge-text").textContent = "✨ Offizielle Android-App";
+        document.getElementById("card-standard").classList.add("active");
+        document.getElementById("pill-standard").style.display = "inline-block";
+      }
+
+      // Auto-detect GitHub Pages URL (https://<owner>.github.io/<repo>/)
+      const host = window.location.hostname;
+      if (host.endsWith(".github.io")) {
+        const owner = host.replace(".github.io", "");
+        const repo = window.location.pathname.split("/").filter(Boolean)[0];
+        if (owner && repo) {
+          const releaseUrl = `https://github.com/${owner}/${repo}/releases/latest/download/coinring-legends.apk`;
+          const releasesPage = `https://github.com/${owner}/${repo}/releases`;
+          document.getElementById("download-btn").href = releaseUrl;
+          document.getElementById("releases-btn").href = releasesPage;
+          document.getElementById("releases-btn").textContent = "Alle Releases ansehen";
+        }
+      }
+
+      // Load version metadata generated by GitHub Actions
+      fetch("./version.json", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!data) return;
+          if (data.version) document.getElementById("meta-version").textContent = data.version;
+          if (data.updatedAt) document.getElementById("meta-updated").textContent = data.updatedAt;
+          if (data.apkSize) document.getElementById("meta-size").textContent = data.apkSize;
+          if (data.apkUrl) document.getElementById("download-btn").href = data.apkUrl;
+          if (data.sha256) {
+            const box = document.getElementById("checksum-box");
+            box.style.display = "block";
+            box.textContent = `SHA-256: ${data.sha256}`;
+          }
+        })
+        .catch(() => {});
+
+      function startSnowfall() {
+        const canvas = document.getElementById("snow-canvas");
+        const ctx = canvas.getContext("2d");
+        let w, h;
+        const flakes = Array.from({ length: 42 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: 1 + Math.random() * 2.2,
+          v: 0.0005 + Math.random() * 0.0011,
+          d: (Math.random() - 0.5) * 0.0005,
+        }));
+
+        function resize() {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resize);
+        resize();
+
+        function draw() {
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = "rgba(242, 207, 117, 0.55)";
+          for (const f of flakes) {
+            ctx.beginPath();
+            ctx.arc(f.x * w, f.y * h, f.r, 0, Math.PI * 2);
+            ctx.fill();
+            f.y += f.v;
+            f.x += f.d;
+            if (f.y > 1.02) {
+              f.y = -0.02;
+              f.x = Math.random();
+            }
+            if (f.x < 0) f.x = 1;
+            if (f.x > 1) f.x = 0;
+          }
+          requestAnimationFrame(draw);
+        }
+        requestAnimationFrame(draw);
+      }
+    })();
+  </script>
+</body>
+</html>
